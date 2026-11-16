@@ -2,13 +2,13 @@
 # MOVIE MAX one-line installer for a free Ubuntu cloud server (e.g. Oracle Cloud Always Free).
 # Installs FFmpeg + Node.js, downloads the engine and keeps it running 24/7 (survives reboots).
 #
-#   curl -fsSL https://your-site/engine/install.sh | sudo MMX_API=https://your-site/api/public/engine/v1 MMX_TOKEN=mmx_eng_... bash
+#   curl -fsSL https://moviemaxtv.luofilm.site/engine/install.sh | sudo MMX_TOKEN=mmx_eng_... bash
 #
 # MMX_OUTPUT=hls (default) makes this server the stream server: http://<ip>/live/playlist.m3u8
 # MMX_OUTPUT=rtmp pushes to the destination in Streaming Endpoints instead (add MMX_PUBLISH_USER / MMX_PUBLISH_PASS).
 set -euo pipefail
 
-API="${MMX_API:-}"
+API="${MMX_API:-https://moviemaxtv.luofilm.site/api/public/engine/v1}"
 TOKEN="${MMX_TOKEN:-}"
 OUTPUT="${MMX_OUTPUT:-hls}"
 PORT="${MMX_HLS_PORT:-80}"
