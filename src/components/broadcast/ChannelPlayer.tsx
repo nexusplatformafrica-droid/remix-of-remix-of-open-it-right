@@ -15,11 +15,11 @@ export function streamUnavailable(state: PlayerState, everPlayed: boolean): bool
 interface Props {
   /** Station HLS stream (already passed through `playbackUrl`). */
   src: string | null;
-  web?: { bundle: PlayoutBundle; skewMs: number } | null;
+  web?: { bundle: PlayoutBundle; skewMs: number } | null | undefined;
   poster: string;
-  controls?: boolean;
+  controls?: boolean | undefined;
   offlineLabel?: React.ReactNode;
-  onStateChange?: (s: PlayerState) => void;
+  onStateChange?: ((s: PlayerState) => void) | undefined;
 }
 
 /**
@@ -49,10 +49,10 @@ export function ChannelPlayer({ src, web, poster, controls = true, offlineLabel,
   }
   if (web) {
     return (
-      <ScheduledPlayer bundle={web.bundle} skewMs={web.skewMs} poster={poster} controls={controls} onStateChange={onStateChange} offlineLabel={offlineLabel}>
+      <ScheduledPlayer bundle={web.bundle} skewMs={web.skewMs} poster={poster} controls={controls} {...(onStateChange ? { onStateChange } : {})} offlineLabel={offlineLabel}>
         <LiveGraphics bundle={web.bundle} skewMs={web.skewMs} />
       </ScheduledPlayer>
     );
   }
-  return <HlsPlayer src={null} poster={poster} controls={controls} offlineLabel={offlineLabel} onStateChange={onStateChange} />;
+  return <HlsPlayer src={null} poster={poster} controls={controls} offlineLabel={offlineLabel} {...(onStateChange ? { onStateChange } : {})} />;
 }
