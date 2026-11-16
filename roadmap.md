@@ -26,6 +26,7 @@
 - [x] Railway option in Settings → Playout engine (stock node image + start command that fetches the engine)
 - [x] Dashboard and website use real online time (not the device clock); schedule form: Start now / After last programme / end by real video length
 - [x] Update the Railway broadcaster with the final site link (moviemaxlivetv.nexusplatformafrica.workers.dev)
+- [x] Point the Railway engine at the new site (moviemaxtv.luofilm.site) — the user updates MMX_API and the start command in Railway
 - [x] Broadcaster v2.3: crash watchdog (reopens page after "Aw, Snap"), lower memory, Oracle Always Free install option
 - [ ] Start sending to HostHerb 24/7 from a server with enough memory (Oracle Always Free or Railway with 2 GB) — needs the user's account
 - [ ] Phase 2: Advertisement campaigns & commercial breaks manager
