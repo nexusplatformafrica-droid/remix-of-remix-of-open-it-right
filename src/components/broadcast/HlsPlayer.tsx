@@ -128,8 +128,9 @@ export function HlsPlayer({ src, poster, autoPlay = true, muted: mutedInit = tru
     <div ref={wrapRef} className={cn("group relative h-full w-full overflow-hidden bg-inset", className)}>
       <video ref={videoRef} className="h-full w-full object-contain" playsInline poster={poster} muted={muted} />
       {showOverlay && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          {poster && <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />}
+        <div className={cn("absolute inset-0 flex justify-center", poster ? "items-end pb-[9%]" : "items-center")}>
+          {/* The standby slate is a finished branded picture: show it in full and keep status text in its empty lower band. */}
+          {poster && <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />}
           <div className="relative text-center">
             {state === "loading" && <div className="label-caps">Connecting to channel…</div>}
             {state === "reconnecting" && <div className="label-caps text-warn">Connection lost — reconnecting…</div>}
