@@ -32,7 +32,9 @@
 - [ ] Phase 2: Viewer management & analytics (reports, CSV/PDF export)
 
 ## Database move (Nov 2026)
-- [ ] User: create own Supabase project, add Firebase (moviemax-tv) under Third-party auth, connect it in Lovable (blocked on user)
-- [ ] Create all tables + access rules in Supabase matching firestore.rules
-- [ ] Switch the app's data layer from Firestore to Supabase (Firebase login unchanged)
-- [ ] Owner-run "Copy everything from Firebase" button in Settings, then verify counts
+- [x] User: create own Supabase project, add Firebase (moviemax-tv) under Third-party auth, connect it in Lovable
+- [x] Create all tables + access rules in Supabase matching firestore.rules
+- [x] Switch the app's data layer from Firestore to Supabase (Firebase login unchanged)
+- [x] Owner-run "Copy everything from Firebase" button in Settings → Data & sign-in
+- [ ] Owner presses the copy button after Firebase's daily limit resets (11:00 Kampala) and checks the counts (user action)
+- [ ] Delete leftover test login lovable-probe-5089@moviemax-tv.firebaseapp.com in Firebase → Authentication (user action, it has no access)

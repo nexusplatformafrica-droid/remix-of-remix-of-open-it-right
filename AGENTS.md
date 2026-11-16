@@ -31,11 +31,11 @@ use the editor.
 
 ## Project rules (MOVIE MAX)
 - Broadcast state shown as ON AIR must come only from the external playout engine's heartbeat (`isOnAir` in src/lib/broadcast.ts) — schedule time alone never counts, so the UI never fakes a live broadcast.
-- The playout engine is an external persistent server talking to `/api/public/engine/v1/*`; its token wraps a dedicated Firebase login with the `playout_engine` role (src/lib/engine-login.ts, engine-auth.server.ts), so firestore.rules govern it like any user — FFmpeg cannot run in the web app runtime.
+- The playout engine is an external persistent server talking to `/api/public/engine/v1/*`; its token wraps a dedicated Firebase login with the `playout_engine` role (src/lib/engine-login.ts, engine-auth.server.ts), so the Supabase access rules govern it like any user — FFmpeg cannot run in the web app runtime.
 - Operator actions are queued rows in `broadcast_commands` that the engine claims and reports on — keeps the browser out of the playout path.
 - Media files and pictures (thumbnails, logos, card images via `uploadPicture`) live in Cloudflare R2, reached only server-side through src/lib/r2.server.ts; the station's upload Worker address and token are built into that server-only file and win over project secrets, so remixes upload without setup — they never reach the browser.
-- All app data lives in Firebase Firestore (project config in src/lib/firebase-config.ts, shared by every remix) through the query builder in src/lib/db (browser SDK in the client, REST with the caller's ID token on the server); Lovable Cloud tables are unused. Permissions are enforced by firestore.rules (owner email + `user_roles` doc per user); `src/lib/permissions.ts` mirrors them only for UI controls.
-- Firestore queries push only equality filters; ranges, ordering, limits and `where(fn)` run after loading, so no composite indexes are ever needed.
+- Data lives in the user's own Supabase (public URL/key hardcoded in src/lib/supabase-config.ts so any host works); sign-in stays Firebase, trusted via Supabase Third-party Auth (arrives as `anon` + Firebase claims), so RLS uses `fb_uid()`/`private.fb_has_any()` on `anon, authenticated`; no service key anywhere.
+- src/lib/db keeps document-store semantics on Supabase (filters re-checked in JS, fields coerced/dropped via db-columns.ts); Firestore is read only by the owner's one-time copy (firebase-import.ts → `import_rows`).
 - Store timestamps in UTC and convert with the channel timezone helpers in src/lib/broadcast.ts (default Africa/Kampala).
 - Browser code reads time only through `trueNow()`/`trueDate()` (src/lib/clock.ts, synced from `/api/public/time`) or `useNow`, never `Date.now()`/`new Date()` for "now" — device clocks are often wrong.
 - Schedule form auto starts are re-resolved at save; auto end uses the real media/playlist length (`scheduleTail`, `endFromDuration`).
