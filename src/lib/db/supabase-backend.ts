@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { SUPABASE_CONFIG } from "@/lib/supabase-config";
 import { COLUMN_KINDS } from "@/lib/db-columns";
+import { SCHEMA } from "@/lib/db-schema";
 import type { Backend, Doc, PushFilter } from "@/lib/db/core";
 
 /**
@@ -42,12 +43,14 @@ export function fromDb(table: string, row: Record<string, unknown>): Doc {
   return out as Doc;
 }
 
-/** Make values fit their columns (empty or unreadable dates and numbers become empty). */
+/** Make values fit their columns (empty or unreadable dates and numbers become empty; unknown fields are dropped). */
 export function toDb(table: string, data: Record<string, unknown>): Record<string, unknown> {
   const kinds = COLUMN_KINDS[table] ?? {};
+  const known = SCHEMA[table]?.columns;
   const out: Record<string, unknown> = {};
   for (const [col, v] of Object.entries(data)) {
     if (v === undefined) continue;
+    if (known && col !== "id" && !known.includes(col)) continue;
     const kind = kinds[col];
     if (kind === "timestamp") {
       if (v == null || v === "") out[col] = null;

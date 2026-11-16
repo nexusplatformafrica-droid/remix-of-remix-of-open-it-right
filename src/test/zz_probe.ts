@@ -9,7 +9,7 @@ const ins = await staff.from("schedule_entries").insert({ channel_id: CH, title:
 log("staff insert draft:", ins.error?.message ?? "ok", ins.data?.id);
 const id = ins.data!.id;
 log("anon sees draft:", (await anon.from("schedule_entries").select("*").eq("id", id).maybeSingle()).data ? "YES (bad)" : "no (good)");
-const up = await staff.from("schedule_entries").update({ status: "published", show_from: "" } as never).eq("id", id).select();
+const up = await staff.from("schedule_entries").update({ status: "published", published_at: "", notes: 5, bogus_field: 1 } as never).eq("id", id).select();
 log("staff publish:", up.error?.message ?? "ok");
 const pub = await anon.from("schedule_entries").select("*").eq("channel_id", CH).eq("status", "published").gte("ends_at", "2026-11-16T09:00:00.000Z").order("starts_at");
 log("anon sees published:", pub.data?.length, pub.data?.[0]?.starts_at, typeof pub.data?.[0]?.priority);
