@@ -1,0 +1,72 @@
+[
+ {
+  "capability": "code",
+  "source": "signal-showtime-studio-main.zip (Lovable TanStack Start project)",
+  "outcome": "restore as-is",
+  "status": "verified",
+  "next_action": "none"
+ },
+ {
+  "capability": "schema_and_records",
+  "source": "Firebase Firestore project moviemax-tv (config in src/lib/firebase-config.ts)",
+  "outcome": "keep Firebase (project rule: all station data lives in Firestore, shared by every copy; external playout engine depends on it)",
+  "status": "verified",
+  "next_action": "live Firestore reachable; optional Cloud move only if user asks"
+ },
+ {
+  "capability": "auth_identities",
+  "source": "Firebase Auth (email/password + Google), owner mainplatform.nexus@gmail.com",
+  "outcome": "keep Firebase Auth",
+  "status": "preserved",
+  "next_action": "none unless user opts into Cloud move"
+ },
+ {
+  "capability": "authorization",
+  "source": "firestore.rules + user_roles docs",
+  "outcome": "keep",
+  "status": "preserved",
+  "next_action": "none"
+ },
+ {
+  "capability": "file_storage",
+  "source": "Cloudflare R2 via upload Worker (built-in defaults in src/lib/r2.server.ts)",
+  "outcome": "keep",
+  "status": "preserved",
+  "next_action": "verify upload after staff sign-in (not exercised)"
+ },
+ {
+  "capability": "public_endpoints",
+  "source": "/api/public/engine/v1/*, /api/public/hls/*, /api/public/time",
+  "outcome": "keep",
+  "status": "verified",
+  "next_action": "none (/api/public/time 200)"
+ },
+ {
+  "capability": "external_engine_and_streaming",
+  "source": "Railway/Oracle playout engine, HostHerb/Wowza RTMPS",
+  "outcome": "keep; engine points at published site URL",
+  "status": "preserved",
+  "next_action": "none"
+ },
+ {
+  "capability": "unused_supabase_integration",
+  "source": "src/integrations/supabase, src/integrations/lovable, drizzle/, supabase/config.toml",
+  "outcome": "drop (not imported anywhere; old project id)",
+  "status": "done",
+  "next_action": "none"
+ },
+ {
+  "capability": "secrets",
+  "source": ".env (only blank Supabase vars)",
+  "outcome": "not copied",
+  "status": "done",
+  "next_action": "none"
+ },
+ {
+  "capability": "verification",
+  "source": "-",
+  "outcome": "96 tests pass, build OK, /, /watch, /guide, /auth, /output load with no errors",
+  "status": "verified",
+  "next_action": "staff sign-in and upload not exercised (needs owner login)"
+ }
+]
