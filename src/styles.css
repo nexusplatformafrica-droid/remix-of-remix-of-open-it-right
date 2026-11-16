@@ -3,6 +3,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* Phone turned sideways: the /watch player takes the whole screen. */
+@custom-variant phone-landscape (@media (orientation: landscape) and (max-height: 500px));
 
 /*
  * MOVIE MAX design system — broadcast control aesthetic.
