@@ -230,7 +230,7 @@ export class Query<R, I, U, Out = ListRes<R>> implements PromiseLike<Out> {
     return this.filters.filter((x) => x.op !== "fn") as PushFilter[];
   }
 
-  /** Fetch documents for the current filters (equality and `in` are pushed to Firestore). */
+  /** Fetch documents for the current filters (simple filters are applied in the database). */
   private async fetchRows(): Promise<Doc[]> {
     const idEq = this.filters.find((x) => x.field === "id" && x.op === "eq");
     const idIn = this.filters.find((x) => x.field === "id" && x.op === "in");

@@ -1,6 +1,6 @@
 /**
- * MOVIE MAX data shapes (stored in Firebase Firestore, one collection per table).
- * Hand-maintained: keep in sync with src/lib/db-schema.ts and firestore.rules.
+ * MOVIE MAX data shapes (stored in Supabase, one table each).
+ * Hand-maintained: keep in sync with src/lib/db-schema.ts, src/lib/db-columns.ts and the Supabase migrations.
  */
 export type Json =
   | string

@@ -361,7 +361,7 @@ function FirebaseTab() {
                   <td className="px-3 py-1.5">{r.table.replace(/_/g, " ")}</td>
                   <td className="timecode px-3 py-1.5">{r.firebase}</td>
                   <td className="timecode px-3 py-1.5">{r.supabase ?? "—"}</td>
-                  <td className="px-3 py-1.5">{r.error ? <span className="text-destructive">{r.error}</span> : <StatusChip tone="ok">Copied</StatusChip>}</td>
+                  <td className="px-3 py-1.5">{r.error ? <span className="text-destructive">{r.error}</span> : <StatusChip tone="preview">Copied</StatusChip>}</td>
                 </tr>
               ))}
             </tbody>
