@@ -10,33 +10,299 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as GuideRouteImport } from './routes/guide'
+import { Route as OutputRouteImport } from './routes/output'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as WatchRouteImport } from './routes/watch'
+import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
+import { Route as AuthenticatedAdminControlRouteImport } from './routes/_authenticated/admin/control'
+import { Route as AuthenticatedAdminEndpointsRouteImport } from './routes/_authenticated/admin/endpoints'
+import { Route as AuthenticatedAdminGraphicsRouteImport } from './routes/_authenticated/admin/graphics'
+import { Route as AuthenticatedAdminLiveRouteImport } from './routes/_authenticated/admin/live'
+import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin/media'
+import { Route as AuthenticatedAdminPlaylistsRouteImport } from './routes/_authenticated/admin/playlists'
+import { Route as AuthenticatedAdminScheduleRouteImport } from './routes/_authenticated/admin/schedule'
+import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin/settings'
+import { Route as ApiPublicTimeRouteImport } from './routes/api/public/time'
+import { Route as ApiPublicHlsSplatRouteImport } from './routes/api/public/hls/$'
+import { Route as ApiPublicEngineV1SplatRouteImport } from './routes/api/public/engine/v1/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuideRoute = GuideRouteImport.update({
+  id: '/guide',
+  path: '/guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OutputRoute = OutputRouteImport.update({
+  id: '/output',
+  path: '/output',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WatchRoute = WatchRouteImport.update({
+  id: '/watch',
+  path: '/watch',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRouteRoute = AuthenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminControlRoute =
+  AuthenticatedAdminControlRouteImport.update({
+    id: '/control',
+    path: '/control',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminEndpointsRoute =
+  AuthenticatedAdminEndpointsRouteImport.update({
+    id: '/endpoints',
+    path: '/endpoints',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminGraphicsRoute =
+  AuthenticatedAdminGraphicsRouteImport.update({
+    id: '/graphics',
+    path: '/graphics',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminLiveRoute = AuthenticatedAdminLiveRouteImport.update({
+  id: '/live',
+  path: '/live',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminMediaRoute = AuthenticatedAdminMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => AuthenticatedAdminRouteRoute,
+} as any)
+const AuthenticatedAdminPlaylistsRoute =
+  AuthenticatedAdminPlaylistsRouteImport.update({
+    id: '/playlists',
+    path: '/playlists',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminScheduleRoute =
+  AuthenticatedAdminScheduleRouteImport.update({
+    id: '/schedule',
+    path: '/schedule',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const AuthenticatedAdminSettingsRoute =
+  AuthenticatedAdminSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
+const ApiPublicTimeRoute = ApiPublicTimeRouteImport.update({
+  id: '/api/public/time',
+  path: '/api/public/time',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHlsSplatRoute = ApiPublicHlsSplatRouteImport.update({
+  id: '/api/public/hls/$',
+  path: '/api/public/hls/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicEngineV1SplatRoute = ApiPublicEngineV1SplatRouteImport.update({
+  id: '/api/public/engine/v1/$',
+  path: '/api/public/engine/v1/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
+  '/guide': typeof GuideRoute
+  '/output': typeof OutputRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/watch': typeof WatchRoute
+  '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/admin/control': typeof AuthenticatedAdminControlRoute
+  '/admin/endpoints': typeof AuthenticatedAdminEndpointsRoute
+  '/admin/graphics': typeof AuthenticatedAdminGraphicsRoute
+  '/admin/live': typeof AuthenticatedAdminLiveRoute
+  '/admin/media': typeof AuthenticatedAdminMediaRoute
+  '/admin/playlists': typeof AuthenticatedAdminPlaylistsRoute
+  '/admin/schedule': typeof AuthenticatedAdminScheduleRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/api/public/time': typeof ApiPublicTimeRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/api/public/hls/$': typeof ApiPublicHlsSplatRoute
+  '/api/public/engine/v1/$': typeof ApiPublicEngineV1SplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
+  '/guide': typeof GuideRoute
+  '/output': typeof OutputRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/watch': typeof WatchRoute
+  '/admin/control': typeof AuthenticatedAdminControlRoute
+  '/admin/endpoints': typeof AuthenticatedAdminEndpointsRoute
+  '/admin/graphics': typeof AuthenticatedAdminGraphicsRoute
+  '/admin/live': typeof AuthenticatedAdminLiveRoute
+  '/admin/media': typeof AuthenticatedAdminMediaRoute
+  '/admin/playlists': typeof AuthenticatedAdminPlaylistsRoute
+  '/admin/schedule': typeof AuthenticatedAdminScheduleRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/api/public/time': typeof ApiPublicTimeRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
+  '/api/public/hls/$': typeof ApiPublicHlsSplatRoute
+  '/api/public/engine/v1/$': typeof ApiPublicEngineV1SplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
+  '/guide': typeof GuideRoute
+  '/output': typeof OutputRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/watch': typeof WatchRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
+  '/_authenticated/admin/control': typeof AuthenticatedAdminControlRoute
+  '/_authenticated/admin/endpoints': typeof AuthenticatedAdminEndpointsRoute
+  '/_authenticated/admin/graphics': typeof AuthenticatedAdminGraphicsRoute
+  '/_authenticated/admin/live': typeof AuthenticatedAdminLiveRoute
+  '/_authenticated/admin/media': typeof AuthenticatedAdminMediaRoute
+  '/_authenticated/admin/playlists': typeof AuthenticatedAdminPlaylistsRoute
+  '/_authenticated/admin/schedule': typeof AuthenticatedAdminScheduleRoute
+  '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/api/public/time': typeof ApiPublicTimeRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/api/public/hls/$': typeof ApiPublicHlsSplatRoute
+  '/api/public/engine/v1/$': typeof ApiPublicEngineV1SplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/auth'
+    | '/contact'
+    | '/guide'
+    | '/output'
+    | '/reset-password'
+    | '/watch'
+    | '/admin'
+    | '/admin/control'
+    | '/admin/endpoints'
+    | '/admin/graphics'
+    | '/admin/live'
+    | '/admin/media'
+    | '/admin/playlists'
+    | '/admin/schedule'
+    | '/admin/settings'
+    | '/api/public/time'
+    | '/admin/'
+    | '/api/public/hls/$'
+    | '/api/public/engine/v1/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/auth'
+    | '/contact'
+    | '/guide'
+    | '/output'
+    | '/reset-password'
+    | '/watch'
+    | '/admin/control'
+    | '/admin/endpoints'
+    | '/admin/graphics'
+    | '/admin/live'
+    | '/admin/media'
+    | '/admin/playlists'
+    | '/admin/schedule'
+    | '/admin/settings'
+    | '/api/public/time'
+    | '/admin'
+    | '/api/public/hls/$'
+    | '/api/public/engine/v1/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/about'
+    | '/auth'
+    | '/contact'
+    | '/guide'
+    | '/output'
+    | '/reset-password'
+    | '/watch'
+    | '/_authenticated/admin'
+    | '/_authenticated/admin/control'
+    | '/_authenticated/admin/endpoints'
+    | '/_authenticated/admin/graphics'
+    | '/_authenticated/admin/live'
+    | '/_authenticated/admin/media'
+    | '/_authenticated/admin/playlists'
+    | '/_authenticated/admin/schedule'
+    | '/_authenticated/admin/settings'
+    | '/api/public/time'
+    | '/_authenticated/admin/'
+    | '/api/public/hls/$'
+    | '/api/public/engine/v1/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  AuthRoute: typeof AuthRoute
+  ContactRoute: typeof ContactRoute
+  GuideRoute: typeof GuideRoute
+  OutputRoute: typeof OutputRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  WatchRoute: typeof WatchRoute
+  ApiPublicTimeRoute: typeof ApiPublicTimeRoute
+  ApiPublicHlsSplatRoute: typeof ApiPublicHlsSplatRoute
+  ApiPublicEngineV1SplatRoute: typeof ApiPublicEngineV1SplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +314,210 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide': {
+      id: '/guide'
+      path: '/guide'
+      fullPath: '/guide'
+      preLoaderRoute: typeof GuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/output': {
+      id: '/output'
+      path: '/output'
+      fullPath: '/output'
+      preLoaderRoute: typeof OutputRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/watch': {
+      id: '/watch'
+      path: '/watch'
+      fullPath: '/watch'
+      preLoaderRoute: typeof WatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/control': {
+      id: '/_authenticated/admin/control'
+      path: '/control'
+      fullPath: '/admin/control'
+      preLoaderRoute: typeof AuthenticatedAdminControlRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/endpoints': {
+      id: '/_authenticated/admin/endpoints'
+      path: '/endpoints'
+      fullPath: '/admin/endpoints'
+      preLoaderRoute: typeof AuthenticatedAdminEndpointsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/graphics': {
+      id: '/_authenticated/admin/graphics'
+      path: '/graphics'
+      fullPath: '/admin/graphics'
+      preLoaderRoute: typeof AuthenticatedAdminGraphicsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/live': {
+      id: '/_authenticated/admin/live'
+      path: '/live'
+      fullPath: '/admin/live'
+      preLoaderRoute: typeof AuthenticatedAdminLiveRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/media': {
+      id: '/_authenticated/admin/media'
+      path: '/media'
+      fullPath: '/admin/media'
+      preLoaderRoute: typeof AuthenticatedAdminMediaRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/playlists': {
+      id: '/_authenticated/admin/playlists'
+      path: '/playlists'
+      fullPath: '/admin/playlists'
+      preLoaderRoute: typeof AuthenticatedAdminPlaylistsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/schedule': {
+      id: '/_authenticated/admin/schedule'
+      path: '/schedule'
+      fullPath: '/admin/schedule'
+      preLoaderRoute: typeof AuthenticatedAdminScheduleRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/_authenticated/admin/settings': {
+      id: '/_authenticated/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AuthenticatedAdminSettingsRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
+    '/api/public/time': {
+      id: '/api/public/time'
+      path: '/api/public/time'
+      fullPath: '/api/public/time'
+      preLoaderRoute: typeof ApiPublicTimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/hls/$': {
+      id: '/api/public/hls/$'
+      path: '/api/public/hls/$'
+      fullPath: '/api/public/hls/$'
+      preLoaderRoute: typeof ApiPublicHlsSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/engine/v1/$': {
+      id: '/api/public/engine/v1/$'
+      path: '/api/public/engine/v1/$'
+      fullPath: '/api/public/engine/v1/$'
+      preLoaderRoute: typeof ApiPublicEngineV1SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedAdminRouteRouteChildren {
+  AuthenticatedAdminControlRoute: typeof AuthenticatedAdminControlRoute
+  AuthenticatedAdminEndpointsRoute: typeof AuthenticatedAdminEndpointsRoute
+  AuthenticatedAdminGraphicsRoute: typeof AuthenticatedAdminGraphicsRoute
+  AuthenticatedAdminLiveRoute: typeof AuthenticatedAdminLiveRoute
+  AuthenticatedAdminMediaRoute: typeof AuthenticatedAdminMediaRoute
+  AuthenticatedAdminPlaylistsRoute: typeof AuthenticatedAdminPlaylistsRoute
+  AuthenticatedAdminScheduleRoute: typeof AuthenticatedAdminScheduleRoute
+  AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
+  {
+    AuthenticatedAdminControlRoute: AuthenticatedAdminControlRoute,
+    AuthenticatedAdminEndpointsRoute: AuthenticatedAdminEndpointsRoute,
+    AuthenticatedAdminGraphicsRoute: AuthenticatedAdminGraphicsRoute,
+    AuthenticatedAdminLiveRoute: AuthenticatedAdminLiveRoute,
+    AuthenticatedAdminMediaRoute: AuthenticatedAdminMediaRoute,
+    AuthenticatedAdminPlaylistsRoute: AuthenticatedAdminPlaylistsRoute,
+    AuthenticatedAdminScheduleRoute: AuthenticatedAdminScheduleRoute,
+    AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
+    AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  }
+
+const AuthenticatedAdminRouteRouteWithChildren =
+  AuthenticatedAdminRouteRoute._addFileChildren(
+    AuthenticatedAdminRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRouteRoute: typeof AuthenticatedAdminRouteRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRouteRoute: AuthenticatedAdminRouteRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AboutRoute: AboutRoute,
+  AuthRoute: AuthRoute,
+  ContactRoute: ContactRoute,
+  GuideRoute: GuideRoute,
+  OutputRoute: OutputRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  WatchRoute: WatchRoute,
+  ApiPublicTimeRoute: ApiPublicTimeRoute,
+  ApiPublicHlsSplatRoute: ApiPublicHlsSplatRoute,
+  ApiPublicEngineV1SplatRoute: ApiPublicEngineV1SplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
