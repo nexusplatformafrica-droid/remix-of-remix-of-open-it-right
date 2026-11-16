@@ -143,8 +143,9 @@ export function ScheduledPlayer({ bundle, skewMs = 0, poster, controls = true, m
     <div ref={wrapRef} className={cn("group relative h-full w-full overflow-hidden bg-inset", className)} onClick={clickForSound && muted ? start : undefined}>
       <video ref={videoRef} className="h-full w-full object-contain" playsInline poster={poster} muted={muted} preload="auto" disablePictureInPicture />
       {showOverlay && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          {poster && <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />}
+        <div className={cn("absolute inset-0 flex justify-center", poster ? "items-end pb-[9%]" : "items-center")}>
+          {/* The standby slate is a finished branded picture: show it in full and keep status text in its empty lower band. */}
+          {poster && <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />}
           <div className="relative text-center">
             {state === "loading" && <div className="label-caps">Tuning in…</div>}
             {state === "error" && <div className="label-caps text-warn">This programme can't be played right now — retrying…</div>}
