@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { STATION_SITE_URL } from "@/lib/station-site";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -134,8 +135,7 @@ function EngineTab() {
   const online = now != null && isEngineOnline(status, now);
   const [label, setLabel] = useState("Primary playout server");
   const [newToken, setNewToken] = useState<string | null>(null);
-  const [origin, setOrigin] = useState("");
-  useEffect(() => setOrigin(window.location.origin), []);
+  const origin = STATION_SITE_URL;
   const tokens = useQuery({
     queryKey: ["engine-tokens", channel.id],
     enabled: can("engine"),
@@ -435,7 +435,6 @@ function railwayStartCommand(origin: string): string {
 /** Step-by-step setup for the downloadable playout engine (public/engine/movie-max-engine.mjs). */
 function RunEngineGuide({ origin, lastError }: { origin: string; lastError: string | null }) {
   const [os, setOs] = useState<"railway" | "linux" | "windows">("railway");
-  const isPreview = /id-preview--|lovableproject\.com|localhost/.test(origin);
   const api = `${origin}/api/public/engine/v1`;
   const file = `${origin}/engine/movie-max-engine.mjs`;
   const railwayVars = [
@@ -501,7 +500,7 @@ function RunEngineGuide({ origin, lastError }: { origin: string; lastError: stri
       </div>
       <div className="space-y-3 p-3 text-xs">
         <p className="text-muted-foreground">This small program plays your published schedule with FFmpeg and sends it to your streaming server (HostHerb). HostHerb only receives and delivers the stream, so the engine must run somewhere that never switches off. Generate a token above, then follow the steps.</p>
-        {isPreview && <div className="rounded-sm border border-warn/40 bg-warn/10 p-2 text-warn">Publish the site first, then open this page on your published address — the steps below will use it automatically. The preview address is not reachable from your server.</div>}
+        <div className="rounded-sm border border-info/40 bg-info/10 p-2 text-info">The engine connects to your station website <b>{origin}</b>. Publish changes there so the engine always gets the newest version.</div>
         {lastError && <div className="rounded-sm border border-program/40 bg-program/10 p-2 text-program">Engine reported: {lastError}</div>}
         {os === "railway" ? (
           <>
