@@ -146,8 +146,11 @@ export function publishUrl(dest, user, pass) {
 
 // ------------------------------------------------------------------ runtime
 
+/** Station engine API used when MMX_API is not set (keep in step with src/lib/station-site.ts). */
+export const DEFAULT_API = "https://moviemaxtv.luofilm.site/api/public/engine/v1";
+
 async function main() {
-  const API = (process.env.MMX_API ?? "").replace(/\/+$/, "");
+  const API = (process.env.MMX_API || DEFAULT_API).replace(/\/+$/, "");
   const TOKEN = process.env.MMX_TOKEN ?? "";
   const FFMPEG = process.env.FFMPEG || "ffmpeg";
   const HOST = process.env.MMX_HOST || hostname();

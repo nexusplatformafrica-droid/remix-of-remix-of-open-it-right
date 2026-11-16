@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JS engine shipped as a download
-import { ffmpegArgs, pickProgramme, publishUrl } from "../../public/engine/movie-max-engine.mjs";
+import { DEFAULT_API, ffmpegArgs, pickProgramme, publishUrl } from "../../public/engine/movie-max-engine.mjs";
+import { ENGINE_API_URL } from "@/lib/station-site";
 
 const film = { id: "m1", title: "Film", duration_seconds: 3600, playable: true, url: "https://pub-x.r2.dev/film.mp4" };
 const slot = { id: "e1", title: "Evening Film", media_id: "m1", playlist_id: null, starts_at: "2026-11-12T11:00:00Z", ends_at: "2026-11-12T18:00:00Z", priority: 0 };
@@ -42,5 +43,12 @@ describe("playout engine output", () => {
     expect(args).toContain("-re");
     expect(args.slice(args.indexOf("-ss"), args.indexOf("-ss") + 2)).toEqual(["-ss", "90.00"]);
     expect(args.slice(args.indexOf("-b:v"), args.indexOf("-b:v") + 2)).toEqual(["-b:v", "2500k"]);
+  });
+});
+
+describe("station address", () => {
+  it("engine defaults to the moviemaxtv.luofilm.site API, matching the setup guide", () => {
+    expect(ENGINE_API_URL).toBe("https://moviemaxtv.luofilm.site/api/public/engine/v1");
+    expect(DEFAULT_API).toBe(ENGINE_API_URL);
   });
 });
