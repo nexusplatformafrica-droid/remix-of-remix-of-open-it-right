@@ -30,3 +30,9 @@
 - [ ] Start sending to HostHerb 24/7 from a server with enough memory (Oracle Always Free or Railway with 2 GB) — needs the user's account
 - [ ] Phase 2: Advertisement campaigns & commercial breaks manager
 - [ ] Phase 2: Viewer management & analytics (reports, CSV/PDF export)
+
+## Database move (Nov 2026)
+- [ ] User: create own Supabase project, add Firebase (moviemax-tv) under Third-party auth, connect it in Lovable (blocked on user)
+- [ ] Create all tables + access rules in Supabase matching firestore.rules
+- [ ] Switch the app's data layer from Firestore to Supabase (Firebase login unchanged)
+- [ ] Owner-run "Copy everything from Firebase" button in Settings, then verify counts
