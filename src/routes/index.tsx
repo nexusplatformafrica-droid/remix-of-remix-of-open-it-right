@@ -79,7 +79,7 @@ function Home() {
     <PublicShell onAir={onAir} engineOnline={online} webLive={webLive} description={ch?.description}>
       <main className="mx-auto max-w-[90rem] px-4 md:px-8">
         {/* Live channel + the next two programmes */}
-        <section className="grid gap-4 sm:pt-2 lg:grid-cols-12">
+        <section className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:pt-2 lg:grid-cols-12">
           <div className="lg:col-span-8">
             {/* Phones: player runs edge to edge; framed from small tablets up. */}
             <div className="neon-frame neon-glow -mx-4 rounded-none p-0 [--glow:var(--neon-pink)] sm:mx-0 sm:rounded-2xl sm:p-[2px]">
