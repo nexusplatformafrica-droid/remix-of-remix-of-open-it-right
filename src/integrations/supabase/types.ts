@@ -844,7 +844,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      debug_whoami: { Args: never; Returns: Json }
       fb_email: { Args: never; Returns: string }
       fb_is_owner: { Args: never; Returns: boolean }
       fb_is_staff: { Args: never; Returns: boolean }
