@@ -8,10 +8,10 @@
  },
  {
   "capability": "schema_and_records",
-  "source": "Firebase Firestore project moviemax-tv (config in src/lib/firebase-config.ts)",
-  "outcome": "keep Firebase (project rule: all station data lives in Firestore, shared by every copy; external playout engine depends on it)",
-  "status": "verified",
-  "next_action": "live Firestore reachable; optional Cloud move only if user asks"
+  "source": "Firestore moviemax-tv",
+  "outcome": "moved to user-owned Supabase islgimaoyutidvfbkybu (19 tables + RLS mirroring firestore.rules)",
+  "status": "pending",
+  "next_action": "owner presses Settings \u2192 Data & sign-in \u2192 Copy everything from Firebase after Firebase daily quota resets"
  },
  {
   "capability": "auth_identities",
@@ -23,9 +23,9 @@
  {
   "capability": "authorization",
   "source": "firestore.rules + user_roles docs",
-  "outcome": "keep",
-  "status": "preserved",
-  "next_action": "none"
+  "outcome": "RLS on Firebase claims via Supabase Third-party Auth",
+  "status": "verified",
+  "next_action": "verified with a temporary Firebase account (staff write, visitor read-only, no self-promotion, atomic command claim)"
  },
  {
   "capability": "file_storage",
