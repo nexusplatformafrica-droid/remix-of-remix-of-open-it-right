@@ -36,7 +36,8 @@ function Watch() {
   const { next } = findNowNext(data.schedule, now ?? 0);
   const title = onAir ? data.status?.current_title ?? "Live" : webLive ? pick?.title : null;
   // Phones: edge to edge (no side margin or rounded frame). Larger screens: framed and sized to the window height.
-  const width = "w-full sm:max-w-[min(100%,calc((100vh-12rem)*16/9))]";
+  const fit = "sm:max-w-[min(100%,calc((100vh-12rem)*16/9))]";
+  const width = `w-full ${fit}`;
   return (
     <PublicShell onAir={onAir} engineOnline={online} webLive={webLive} footer={false}>
       <main className="flex flex-col items-center sm:px-3 sm:pt-2 md:px-8">
@@ -45,11 +46,11 @@ function Watch() {
             {ch && <LivePlayer channelId={ch.id} src={playbackUrl(ch.hls_url, ch.slug)} onAir={onAir} web={web} className="absolute inset-0" />}
           </div>
         </div>
-        <div className={`mx-3 mt-3 flex flex-wrap items-center gap-3 self-stretch rounded-xl border border-border/70 bg-panel px-3 py-2.5 sm:mx-0 sm:self-center ${width}`}>
+        <div className={`mx-3 mt-3 flex flex-wrap items-center gap-3 self-stretch rounded-xl border border-border/70 bg-panel px-3 py-2.5 sm:mx-0 sm:w-full sm:self-center ${fit}`}>
           <OnAirBadge onAir={onAir} engineOnline={online} webLive={webLive} size="lg" />
           <span className="min-w-0 flex-1 truncate font-bold">{title ?? "MOVIE MAX TV"}</span>
           {next && (
-            <span className="inline-flex min-w-0 items-center gap-2 text-sm">
+            <span className="order-last inline-flex w-full min-w-0 items-center gap-2 text-sm sm:order-none sm:w-auto">
               <span className="badge-hot rounded-md px-2 py-0.5 text-[11px] font-extrabold uppercase">Up next {formatTime(next.starts_at, tz)}</span>
               <span className="truncate font-semibold">{next.title}</span>
             </span>
