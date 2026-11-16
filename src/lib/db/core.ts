@@ -3,9 +3,9 @@ import type { Database, Json } from "@/lib/db-types";
 import { DOC_KEY, SCHEMA } from "@/lib/db-schema";
 
 /**
- * A small query builder with the same shape the app used before (from/select/eq/insert/update…),
- * running on Firebase Firestore. Only equality filters are sent to Firestore (no composite indexes
- * needed); ranges, ordering and limits are applied to the result here.
+ * A small query builder (from/select/eq/insert/update…) over a pluggable storage backend (Supabase).
+ * Simple filters are sent to the database; every filter is checked again here, and ordering,
+ * limits and `where(fn)` are applied to the result here.
  */
 
 type PublicTables = Database["public"]["Tables"];
@@ -20,15 +20,20 @@ export interface DbError {
   code?: string | undefined;
 }
 
+/** A simple filter the backend may apply in the database (results are re-checked here anyway). */
+export type PushFilter = { op: "eq" | "neq" | "gt" | "gte" | "lt" | "lte" | "ilike" | "is" | "notis" | "in"; field: string; value: unknown };
+
 export interface Backend {
-  /** Documents matching equality filters (and an optional `in` filter). */
-  list(table: string, eq: Array<[string, unknown]>, inFilter: { field: string; values: unknown[] } | null): Promise<Doc[]>;
+  /** Documents matching equality filters (and an optional `in` filter); `pushed` holds every simple filter. */
+  list(table: string, eq: Array<[string, unknown]>, inFilter: { field: string; values: unknown[] } | null, pushed?: PushFilter[]): Promise<Doc[]>;
   getMany(table: string, ids: string[]): Promise<Doc[]>;
   /** Write a whole document. */
   set(table: string, id: string, data: Record<string, unknown>): Promise<void>;
   /** Change some fields of an existing document. */
   update(table: string, id: string, patch: Record<string, unknown>): Promise<void>;
   remove(table: string, id: string): Promise<void>;
+  /** Update the given rows only if they still match `filters`, in one step; returns the ids changed. */
+  updateMatching?(table: string, ids: string[], filters: PushFilter[], patch: Record<string, unknown>): Promise<string[]>;
   afterWrite?(info: { table: string; action: "insert" | "update" | "delete"; rows: Doc[] }): void;
 }
 
@@ -47,7 +52,7 @@ const nowIso = () => trueDate().toISOString();
 export function friendlyError(e: unknown): DbError {
   const raw = e instanceof Error ? e.message : String(e);
   const code = (e as { code?: string })?.code;
-  if (/permission|PERMISSION_DENIED|insufficient/i.test(raw) || code === "permission-denied")
+  if (/permission|PERMISSION_DENIED|insufficient|row-level security/i.test(raw) || code === "permission-denied" || code === "42501")
     return { message: "You do not have permission for this action.", code: "permission-denied" };
   return { message: raw || "Database error", code };
 }
@@ -221,6 +226,10 @@ export class Query<R, I, U, Out = ListRes<R>> implements PromiseLike<Out> {
     return this.clone();
   }
 
+  private pushable(): PushFilter[] {
+    return this.filters.filter((x) => x.op !== "fn") as PushFilter[];
+  }
+
   /** Fetch documents for the current filters (equality and `in` are pushed to Firestore). */
   private async fetchRows(): Promise<Doc[]> {
     const idEq = this.filters.find((x) => x.field === "id" && x.op === "eq");
@@ -232,7 +241,7 @@ export class Query<R, I, U, Out = ListRes<R>> implements PromiseLike<Out> {
       const eq = this.filters.filter((x) => x.op === "eq" && x.value != null).map((x) => [x.field, x.value] as [string, unknown]);
       const inF = this.filters.find((x) => x.op === "in");
       if (inF && (inF.value as unknown[]).length === 0) return [];
-      docs = await this.backend.list(this.table, eq, inF ? { field: inF.field, values: inF.value as unknown[] } : null);
+      docs = await this.backend.list(this.table, eq, inF ? { field: inF.field, values: inF.value as unknown[] } : null, this.pushable());
     }
     let rows = docs.map((d) => normalize(this.table, d));
     for (const flt of this.filters) rows = rows.filter((r) => matches(r, flt));
@@ -319,9 +328,14 @@ export class Query<R, I, U, Out = ListRes<R>> implements PromiseLike<Out> {
       for (const [k, v] of Object.entries(this.patch)) if (k !== "id" && v !== undefined) patch[k] = v;
       if (s?.columns.includes("updated_at") && patch["updated_at"] === undefined) patch["updated_at"] = nowIso();
       const out: Doc[] = [];
-      for (const r of targets) {
-        await this.backend.update(t, r.id, patch);
-        out.push({ ...r, ...patch });
+      if (this.backend.updateMatching) {
+        const done = new Set(await this.backend.updateMatching(t, targets.map((r) => r.id), this.pushable(), patch));
+        for (const r of targets) if (done.has(r.id)) out.push({ ...r, ...patch });
+      } else {
+        for (const r of targets) {
+          await this.backend.update(t, r.id, patch);
+          out.push({ ...r, ...patch });
+        }
       }
       if (out.length) this.backend.afterWrite?.({ table: t, action: "update", rows: out });
       return this.returning || this.mode !== "many" ? this.shape(this.sortAndCut(out), null) : ({ data: null, error: null, count: out.length } as Out);
