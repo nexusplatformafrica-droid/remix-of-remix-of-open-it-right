@@ -4,7 +4,7 @@ import { z } from "zod";
 
 export const CHANNEL_SLUG = "movie-max";
 
-/** Anonymous Firestore connection: only what firestore.rules make public is reachable. */
+/** Visitor database connection: only what the database access rules make public is reachable. */
 async function publicDb() {
   const { createRest } = await import("@/lib/db/rest");
   return createRest(null).db;
@@ -48,28 +48,19 @@ export const viewerHeartbeat = createServerFn({ method: "POST" })
     }).parse(d),
   )
   .handler(async ({ data }) => {
-    const viewerDb = await publicDb();
+    const { createRest } = await import("@/lib/db/rest");
+    const { client } = createRest(null);
     const country = getRequestHeader("cf-ipcountry") ?? null;
-    const { data: existing } = await viewerDb.from("viewer_sessions").select("id, watch_seconds, channel_id").eq("id", data.sessionId).maybeSingle();
-    if (existing) {
-      if (existing.channel_id !== data.channelId) return { ok: false };
-      await viewerDb
-        .from("viewer_sessions")
-        .update({ last_seen_at: new Date().toISOString(), watch_seconds: existing.watch_seconds + data.watchedSeconds })
-        .eq("id", data.sessionId);
-    } else {
-      const { data: ch } = await viewerDb.from("channels").select("id").eq("id", data.channelId).maybeSingle();
-      if (!ch) return { ok: false };
-      await viewerDb.from("viewer_sessions").insert({
-        id: data.sessionId,
-        channel_id: data.channelId,
-        device: data.device,
-        platform: data.platform,
-        country: country && country !== "XX" ? country : null,
-        watch_seconds: data.watchedSeconds,
-      });
-    }
-    return { ok: true };
+    // One checked database action: visitors can never read or edit other viewers' sessions.
+    const { data: ok, error } = await client.rpc("viewer_heartbeat", {
+      _session_id: data.sessionId,
+      _channel_id: data.channelId,
+      _device: data.device,
+      _platform: data.platform,
+      _country: country && country !== "XX" ? country : null,
+      _watched: data.watchedSeconds,
+    });
+    return { ok: !error && ok === true };
   });
 
 /**

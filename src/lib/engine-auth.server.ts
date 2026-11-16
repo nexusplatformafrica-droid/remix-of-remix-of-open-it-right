@@ -1,7 +1,7 @@
 /**
  * Server-only: playout-engine sign-in. An engine token is a Firebase login made for the engine
  * (`mmx_eng_<base64url email>.<password>`), created by the Super Admin in Settings → Playout engine.
- * The API signs in with it and talks to the database as that engine, so firestore.rules decide what it may do.
+ * The API signs in with it and talks to the database as that engine, so the database access rules decide what it may do.
  */
 import { decodeEngineToken } from "@/lib/engine-token";
 

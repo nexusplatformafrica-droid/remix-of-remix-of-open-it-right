@@ -21,11 +21,11 @@ import { ASSIGNABLE_ROLES, ROLE_LABELS, type AppRole } from "@/lib/permissions";
 import { formatBytes, formatDate, formatTime, isEngineOnline } from "@/lib/broadcast";
 import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/utils";
-import FIRESTORE_RULES from "../../../../firestore.rules?raw";
+import { copyEverythingFromFirebase, type ImportResult } from "@/lib/firebase-import";
 
 const TABS = ["channel", "broadcast", "engine", "storage", "firebase", "users", "audit"] as const;
 type Tab = (typeof TABS)[number];
-const TAB_LABELS: Record<Tab, string> = { channel: "Channel", broadcast: "Broadcast output", engine: "Playout engine", storage: "Storage", firebase: "Firebase", users: "Users & roles", audit: "Audit log" };
+const TAB_LABELS: Record<Tab, string> = { channel: "Channel", broadcast: "Broadcast output", engine: "Playout engine", storage: "Storage", firebase: "Data & sign-in", users: "Users & roles", audit: "Audit log" };
 
 export const Route = createFileRoute("/_authenticated/admin/settings")({
   validateSearch: (s) => z.object({ tab: z.enum(TABS).optional() }).parse(s),
@@ -318,23 +318,60 @@ function UsersTab() {
 
 function FirebaseTab() {
   const { can } = useStation();
+  const qc = useQueryClient();
+  const [results, setResults] = useState<ImportResult[]>([]);
+  const copy = useMutation({
+    mutationFn: async () => {
+      setResults([]);
+      return copyEverythingFromFirebase((r) => setResults((prev) => [...prev, r]));
+    },
+    onSuccess: async (rows) => {
+      await qc.invalidateQueries();
+      const failed = rows.filter((r) => r.error).length;
+      if (failed) toast.error(`${failed} part${failed === 1 ? "" : "s"} could not be copied — see the list below.`);
+      else toast.success("Everything was copied from Firebase into Supabase.");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Copy failed"),
+  });
   if (!can("users")) return <EmptyState title="Super Admin only">Only the Super Admin ({OWNER_EMAIL}) can see the Firebase setup.</EmptyState>;
   const steps = [
     "Open console.firebase.google.com and choose the project moviemax-tv.",
-    "Firestore Database → Rules: delete everything there, paste the rules below, then press Publish.",
-    "Authentication → Sign-in method: switch on Email/Password and Google.",
+    "Authentication → Sign-in method: keep Email/Password and Google switched on.",
     "Authentication → Settings → Authorised domains: add this website's address (and your published address).",
   ];
   return (
     <div className="grid max-w-5xl gap-3">
       <section className="panel">
-        <div className="panel-header">Firebase setup · project moviemax-tv</div>
-        <ol className="list-decimal space-y-1 p-3 pl-8 text-xs">{steps.map((t) => <li key={t}>{t}</li>)}</ol>
-        <p className="border-t border-border px-3 py-2 text-[11px] text-muted-foreground">Until the rules are published your database is open to anyone (Firebase "test mode"), and test mode stops working after 30 days. The rules make {OWNER_EMAIL} the only Super Admin and give everyone else only the access their role allows.</p>
+        <div className="panel-header">
+          Move station data to Supabase
+          <Button size="xs" variant="brand" onClick={() => copy.mutate()} disabled={copy.isPending}>
+            <Download />{copy.isPending ? "Copying…" : "Copy everything from Firebase"}
+          </Button>
+        </div>
+        <p className="p-3 text-xs text-muted-foreground">
+          The station now keeps its data (schedule, media list, playlists, graphics, staff roles, engine logins, history) in Supabase; people still sign in with Firebase.
+          Press the button once to copy everything that is still in Firebase. Running it again refreshes the copy and never creates duplicates.
+        </p>
+        {results.length > 0 && (
+          <table className="w-full border-t border-border text-xs">
+            <thead className="text-left text-muted-foreground"><tr><th className="px-3 py-1.5 font-normal">Part</th><th className="px-3 py-1.5 font-normal">In Firebase</th><th className="px-3 py-1.5 font-normal">In Supabase now</th><th className="px-3 py-1.5 font-normal">Result</th></tr></thead>
+            <tbody>
+              {results.map((r) => (
+                <tr key={r.table} className="border-t border-border">
+                  <td className="px-3 py-1.5">{r.table.replace(/_/g, " ")}</td>
+                  <td className="timecode px-3 py-1.5">{r.firebase}</td>
+                  <td className="timecode px-3 py-1.5">{r.supabase ?? "—"}</td>
+                  <td className="px-3 py-1.5">{r.error ? <span className="text-destructive">{r.error}</span> : <StatusChip tone="preview">Copied</StatusChip>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </section>
       <section className="panel">
-        <div className="panel-header">Security rules<Button size="xs" variant="brand" onClick={() => copyText(FIRESTORE_RULES, "Rules copied — paste them in Firestore → Rules")}><Copy />Copy rules</Button></div>
-        <pre className="timecode max-h-[420px] overflow-auto p-3 text-[11px] leading-relaxed text-muted-foreground">{FIRESTORE_RULES}</pre>
+        <div className="panel-header">Firebase sign-in · project moviemax-tv</div>
+        <ol className="list-decimal space-y-1 p-3 pl-8 text-xs">{steps.map((t) => <li key={t}>{t}</li>)}</ol>
+        <p className="border-t border-border px-3 py-2 text-[11px] text-muted-foreground">Firebase only handles sign-in now. {OWNER_EMAIL} (with a confirmed email) is the only Super Admin; everyone else gets only the access their role allows, enforced by the Supabase database.</p>
       </section>
     </div>
   );

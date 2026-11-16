@@ -846,14 +846,11 @@ export type Database = {
     Functions: {
       debug_whoami: { Args: never; Returns: Json }
       fb_email: { Args: never; Returns: string }
-      fb_has_any: { Args: { _roles: string[] }; Returns: boolean }
       fb_is_owner: { Args: never; Returns: boolean }
       fb_is_staff: { Args: never; Returns: boolean }
       fb_staff_or_engine: { Args: never; Returns: boolean }
       fb_uid: { Args: never; Returns: string }
       import_rows: { Args: { _rows: Json; _table: string }; Returns: number }
-      media_is_public: { Args: { _id: string }; Returns: boolean }
-      playlist_is_public: { Args: { _id: string }; Returns: boolean }
       viewer_heartbeat: {
         Args: {
           _channel_id: string

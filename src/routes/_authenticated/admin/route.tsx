@@ -126,7 +126,7 @@ function AdminLayout() {
     const msg = (roles.error ?? channel.error ?? seed.error) as Error;
     return (
       <Gate title="Could not load the station" onSignOut={signOut}>
-        <p>{msg.message.includes("permission") ? "The database refused access. The Firebase security rules may not be published yet (Settings → Firebase), or your role was removed." : msg.message}</p>
+        <p>{msg.message.includes("permission") ? "The database refused access. Your role may have been removed — ask the Super Admin." : msg.message}</p>
       </Gate>
     );
   }

@@ -19,7 +19,7 @@ export const ALL_ROLES = Object.keys(ROLE_LABELS) as AppRole[];
 export const ASSIGNABLE_ROLES = ALL_ROLES.filter((r) => r !== "super_admin" && r !== "playout_engine");
 
 /**
- * UI capability map. firestore.rules enforce the same rules in the database;
+ * UI capability map. The Supabase access rules enforce the same rules in the database;
  * this map only decides which controls are shown as enabled.
  */
 export const CAPABILITIES = {
