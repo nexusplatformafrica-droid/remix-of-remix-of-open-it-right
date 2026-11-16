@@ -7,6 +7,7 @@ import { SITE_NAME } from "@/components/brand/Wordmark";
 import { useNow } from "@/hooks/use-station";
 import { useWebPlayout } from "@/hooks/use-web-playout";
 import { isEngineOnline, isOnAir } from "@/lib/broadcast";
+import aboutHeroBg from "@/assets/about-hero-bg.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -41,15 +42,23 @@ function About() {
     <PublicShell onAir={onAir} engineOnline={online} webLive={!onAir && !!pick} description={ch?.description}>
       <main className="mx-auto max-w-5xl px-4 pt-6 md:px-8">
         <section className="neon-frame neon-glow rounded-2xl [--glow:var(--neon-purple)]">
-          <div className="rounded-[14px] bg-panel p-6 md:p-10">
+          <div className="relative overflow-hidden rounded-[14px] bg-panel">
+            <img
+              src={aboutHeroBg}
+              alt="MOVIE MAX TV logo on a glowing television over the Kampala skyline at night"
+              className="absolute inset-0 size-full object-cover object-[70%_center] opacity-50 md:object-right md:opacity-100"
+            />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-panel via-panel/70 to-transparent" />
+            <div className="relative p-6 md:min-h-[420px] md:p-10 lg:min-h-[480px]">
             <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-neon-pink">About us</p>
             <h1 className="mt-2 text-3xl font-black uppercase tracking-wide md:text-5xl"><span className="text-logo-gradient">{SITE_NAME}</span></h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">
               {ch?.description ?? "Premium movies, series and entertainment, live 24 hours a day."}
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <Link to="/watch" className="inline-flex h-10 items-center gap-2 rounded-full bg-neon-pink px-5 text-sm font-extrabold uppercase tracking-wide text-primary-foreground hover:brightness-110"><Play className="size-4 fill-current" />Watch live</Link>
               <Link to="/guide" className="pill-gold inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-extrabold uppercase tracking-wide hover:brightness-105"><CalendarRange className="size-4" />TV guide</Link>
+            </div>
             </div>
           </div>
         </section>
