@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { HlsPlayer, type PlayerState } from "@/components/broadcast/HlsPlayer";
-import { ScheduledPlayer } from "@/components/broadcast/ScheduledPlayer";
-import { LiveGraphics } from "@/components/broadcast/LiveGraphics";
+import type { PlayerState } from "@/components/broadcast/HlsPlayer";
+import { ChannelPlayer } from "@/components/broadcast/ChannelPlayer";
 import { viewerHeartbeat } from "@/lib/public.functions";
 import type { PlayoutBundle } from "@/lib/web-playout";
 import slate from "@/assets/standby-slate.jpg";
@@ -16,8 +15,8 @@ function deviceType(): "desktop" | "mobile" | "tablet" | "tv" | "unknown" {
 }
 
 /**
- * The single continuous channel player. Uses the engine's live stream when it is on air,
- * otherwise plays the published schedule directly on the website (`web`).
+ * The single continuous channel player. Plays the station's HLS stream, falling back to the published
+ * schedule on the website (`web`) only while the stream is unreachable.
  * Counts this viewer only while video is actually playing.
  */
 export function LivePlayer({ channelId, src, onAir, web, className }: { channelId: string; src: string | null; onAir: boolean; web?: { bundle: PlayoutBundle; skewMs: number } | null | undefined; className?: string }) {
@@ -47,25 +46,9 @@ export function LivePlayer({ channelId, src, onAir, web, className }: { channelI
     </div>
   );
 
-  if (!onAir && web) {
-    return (
-      <div className={className}>
-        <ScheduledPlayer bundle={web.bundle} skewMs={web.skewMs} poster={slate} onStateChange={onState} offlineLabel={offline}>
-          <LiveGraphics bundle={web.bundle} skewMs={web.skewMs} />
-        </ScheduledPlayer>
-      </div>
-    );
-  }
-
   return (
     <div className={className}>
-      <HlsPlayer
-        src={src}
-        poster={slate}
-        muted
-        onStateChange={onState}
-        offlineLabel={offline}
-      />
+      <ChannelPlayer src={src} web={web} poster={slate} onStateChange={onState} offlineLabel={offline} />
     </div>
   );
 }
