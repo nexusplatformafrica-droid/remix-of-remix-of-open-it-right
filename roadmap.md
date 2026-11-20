@@ -22,7 +22,7 @@
 - [x] Public website (home, watch, guide, sign-in) restyled to the glassy light theme (warm white, orange gradients, emerald green, soft rounded cards)
 - [x] Now showing (12), local time (12), ON AIR (12) designs and logo watermark text (TV etc., 14 styles, under/beside the logo) with wording templates, colours and transitions
 - [x] Every graphic has Show now / Take off air and the same timing choices (stays up, once, repeat); graphics stay on screen between programmes; display window uses local time
-- [x] Connect HostHerb: engine/OBS push to RTMPS server, website + apps watch https://watch.hostherb.com/tv-257/index.m3u8 (applied on next station-manager sign-in)
+- [x] Connect HostHerb: engine/OBS push to RTMPS server, website, apps, Dashboard and Control Room watch https://watch.hostherb.com/tv-257/index.m3u8 (applied on next station-manager sign-in)
 - [x] Railway option in Settings → Playout engine (stock node image + start command that fetches the engine)
 - [x] Dashboard and website use real online time (not the device clock); schedule form: Start now / After last programme / end by real video length
 - [x] Update the Railway broadcaster with the final site link (moviemaxlivetv.nexusplatformafrica.workers.dev)

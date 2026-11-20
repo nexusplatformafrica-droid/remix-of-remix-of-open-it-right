@@ -11,7 +11,8 @@ import { useScheduleRange } from "@/hooks/use-schedule";
 import { COMMAND_LABELS, useIssueCommand, type CommandType } from "@/hooks/use-commands";
 import { findNowNext, formatClock, formatDuration, formatTime, isEngineOnline, isOnAir } from "@/lib/broadcast";
 import { getMediaPlaybackUrl } from "@/lib/station.functions";
-import { HlsPlayer } from "@/components/broadcast/HlsPlayer";
+import { ChannelPlayer } from "@/components/broadcast/ChannelPlayer";
+import { useWebPlayout } from "@/hooks/use-web-playout";
 import { OnAirBadge, StatusChip, Tally } from "@/components/broadcast/status";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";
 import { PageHeader, EmptyState } from "@/components/admin/PageHeader";
@@ -30,6 +31,8 @@ function ControlRoom() {
   const { data: status } = useBroadcastStatus(channel.id);
   const onAir = now != null && isOnAir(status, now);
   const online = now != null && isEngineOnline(status, now);
+  const { web, pick } = useWebPlayout(now);
+  const webLive = !onAir && !!pick;
   const issue = useIssueCommand();
   const allowed = can("control");
   const [preview, setPreview] = useState<PreviewSource>({ kind: "schedule" });
@@ -155,11 +158,11 @@ function ControlRoom() {
             <section className="panel">
               <div className="panel-header"><span className="flex items-center gap-2"><Tally tone={onAir ? "program" : "off"} pulse={onAir} />Program</span><OnAirBadge onAir={onAir} engineOnline={online} /></div>
               <div className="monitor m-2" data-tally={onAir ? "program" : undefined}>
-                {onAir && channel.hls_url ? <HlsPlayer src={playbackUrl(channel.hls_url, channel.slug)} poster={slate} /> : (
+                {channel.hls_url || (webLive && web) ? <ChannelPlayer src={playbackUrl(channel.hls_url, channel.slug)} web={webLive ? web : null} poster={slate} /> : (
                   <div className="absolute inset-0 grid place-items-center text-center">
                     <img src={slate} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
                     <div className="relative">
-                      <div className="label-caps">{!online ? "No signal — playout engine offline" : !onAir ? "Engine online · off air" : "No public HLS URL configured"}</div>
+                      <div className="label-caps">{!online ? "No stream link set and nothing playable is scheduled" : "Engine online · off air"}</div>
                     </div>
                   </div>
                 )}

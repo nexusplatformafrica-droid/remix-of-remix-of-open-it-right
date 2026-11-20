@@ -11,9 +11,7 @@ import { useMediaIndex, useScheduleRange } from "@/hooks/use-schedule";
 import { useIssueCommand } from "@/hooks/use-commands";
 import { detectScheduleIssues, findNowNext, formatBytes, formatDate, formatDuration, formatTime, isEngineOnline, isOnAir, toZoned, zonedToUtc, VIEWER_ACTIVE_MS } from "@/lib/broadcast";
 import { Metric, OnAirBadge, StatusChip, Tally } from "@/components/broadcast/status";
-import { HlsPlayer } from "@/components/broadcast/HlsPlayer";
-import { ScheduledPlayer } from "@/components/broadcast/ScheduledPlayer";
-import { LiveGraphics } from "@/components/broadcast/LiveGraphics";
+import { ChannelPlayer } from "@/components/broadcast/ChannelPlayer";
 import { useWebPlayout } from "@/hooks/use-web-playout";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";
 import { Button } from "@/components/ui/button";
@@ -117,10 +115,8 @@ function Overview() {
           <div className="panel-header"><span className="flex items-center gap-2">Program output <OnAirBadge onAir={onAir} engineOnline={online} webLive={webLive} /></span><span className="timecode normal-case tracking-normal">{status?.output_resolution ?? "—"} · {status?.output_bitrate_kbps ? `${(status.output_bitrate_kbps / 1000).toFixed(1)} Mbps` : "—"}</span></div>
           <div className="grid gap-0 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
             <div className="monitor m-2 md:mr-0" data-tally={live ? "program" : undefined}>
-              {onAir && channel.hls_url ? (
-                <HlsPlayer src={playbackUrl(channel.hls_url, channel.slug)} poster={slate} controls={false} />
-              ) : webLive && web ? (
-                <ScheduledPlayer bundle={web.bundle} skewMs={web.skewMs} poster={slate} controls={false}><LiveGraphics bundle={web.bundle} skewMs={web.skewMs} /></ScheduledPlayer>
+              {channel.hls_url || (webLive && web) ? (
+                <ChannelPlayer src={playbackUrl(channel.hls_url, channel.slug)} web={webLive ? web : null} poster={slate} controls={false} />
               ) : (
                 <div className="absolute inset-0">
                   <img src={slate} alt="" className="h-full w-full object-cover opacity-30" />
