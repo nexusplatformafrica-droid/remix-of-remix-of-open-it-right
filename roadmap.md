@@ -29,6 +29,9 @@
 - [x] Point the Railway engine at the new site (moviemaxtv.luofilm.site) — the user updates MMX_API and the start command in Railway
 - [x] Broadcaster v2.3: crash watchdog (reopens page after "Aw, Snap"), lower memory, Oracle Always Free install option
 - [ ] Start sending to HostHerb 24/7 from a server with enough memory (Oracle Always Free or Railway with 2 GB) — needs the user's account
+- [x] Website TV switches to the schedule within a few seconds when the HostHerb stream is empty (also on iPhone)
+- [x] Give the user the Railway broadcaster zip (v2.4, HostHerb RTMPS + new site)
+- [ ] HostHerb link is empty because nothing is sending to it — user restarts the Railway broadcaster (user action)
 - [ ] Phase 2: Advertisement campaigns & commercial breaks manager
 - [ ] Phase 2: Viewer management & analytics (reports, CSV/PDF export)
 
