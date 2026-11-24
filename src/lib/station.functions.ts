@@ -284,17 +284,17 @@ export const regenerateStreamKey = createServerFn({ method: "POST" })
 
 // ------------------------------------------------------------------ broadcast destination
 
-/** Points the channel at the built-in station server (HostHerb RTMPS) when it still has no destination or the old Wowza one. */
+/** Points the channel at the built-in station server (HostHerb RTMPS) when it still has no destination, the old Wowza one, or a retired HostHerb key. */
 export const ensureStationDestination = createServerFn({ method: "POST" })
   .middleware([requireFirebaseAuth])
   .inputValidator((d) => z.object({ channelId: z.string().min(1).max(100) }).parse(d))
   .handler(async ({ data, context }) => {
     assertRoles(context, ["super_admin", "station_manager"]);
     const { STATION_DESTINATION, STATION_PLAYBACK, isLegacyDestination, isLegacyPlaybackUrl } = await import("@/lib/station-destination.server");
-    const { data: dest, error } = await context.db.from("stream_destinations").select("id, rtmp_url").eq("channel_id", data.channelId).maybeSingle();
+    const { data: dest, error } = await context.db.from("stream_destinations").select("id, rtmp_url, stream_name").eq("channel_id", data.channelId).maybeSingle();
     if (error) throw new Error(error.message);
     let updated = false;
-    if (isLegacyDestination(dest?.rtmp_url)) {
+    if (isLegacyDestination(dest?.rtmp_url, dest?.stream_name)) {
       const { error: e } = await context.db
         .from("stream_destinations")
         .upsert({ channel_id: data.channelId, ...STATION_DESTINATION, updated_at: new Date().toISOString() }, { onConflict: "channel_id" });

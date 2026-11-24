@@ -17,9 +17,16 @@ export const STATION_PLAYBACK = {
 };
 
 /** Destinations written by older versions of the app that should be replaced by the station server. */
-export function isLegacyDestination(rtmpUrl: string | null | undefined) {
-  return !rtmpUrl || /wowzacontrol\.com/i.test(rtmpUrl);
+export function isLegacyDestination(rtmpUrl: string | null | undefined, streamName?: string | null) {
+  if (!rtmpUrl || /wowzacontrol\.com/i.test(rtmpUrl)) return true;
+  return !!streamName && RETIRED_STATION_KEYS.includes(streamName);
 }
+
+/** Stream keys HostHerb gave the station earlier; a saved destination still using one is moved to the current key. */
+export const RETIRED_STATION_KEYS = [
+  "hhv_4940993731b415ba65489e4018a80e8783294972c5930d40",
+  "hhv_7eb6d0d5887b2a669a505a9775eeb1cdf477b232d34bf627",
+];
 
 /** The old Wowza viewer link — it stops receiving video once the channel is sent to HostHerb. */
 export function isLegacyPlaybackUrl(hlsUrl: string | null | undefined) {
