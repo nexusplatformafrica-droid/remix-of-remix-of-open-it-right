@@ -6,7 +6,7 @@
 export const STATION_DESTINATION = {
   provider: "HostHerb",
   rtmp_url: "rtmps://source.hostherb.com:1936",
-  stream_name: "hhv_7eb6d0d5887b2a669a505a9775eeb1cdf477b232d34bf627",
+  stream_name: "hhv_a9f5607f850b3c199cf7c0a5a09bf8b54dde7c73168fd34a",
   username: null as string | null,
 };
 
