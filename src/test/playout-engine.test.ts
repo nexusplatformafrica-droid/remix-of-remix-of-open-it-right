@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain JS engine shipped as a download
-import { DEFAULT_API, ffmpegArgs, pickProgramme, publishUrl } from "../../public/engine/movie-max-engine.mjs";
+import { DEFAULT_API, OBS_IDENTITY_ARGS, ffmpegArgs, pickProgramme, publishUrl } from "../../public/engine/movie-max-engine.mjs";
 import { ENGINE_API_URL } from "@/lib/station-site";
 
 const film = { id: "m1", title: "Film", duration_seconds: 3600, playable: true, url: "https://pub-x.r2.dev/film.mp4" };
@@ -43,6 +43,12 @@ describe("playout engine output", () => {
     expect(args).toContain("-re");
     expect(args.slice(args.indexOf("-ss"), args.indexOf("-ss") + 2)).toEqual(["-ss", "90.00"]);
     expect(args.slice(args.indexOf("-b:v"), args.indexOf("-b:v") + 2)).toEqual(["-b:v", "2500k"]);
+  });
+  it("introduces the RTMP push as OBS, not FFmpeg", () => {
+    const args = ffmpegArgs({ input: film.url, out: "rtmps://x/app/s" });
+    expect(args.slice(args.indexOf("-rtmp_flashver"), args.indexOf("-rtmp_flashver") + 2)).toEqual(["-rtmp_flashver", "FMLE/3.0 (compatible; FMSc/1.0)"]);
+    expect(args.indexOf("-rtmp_flashver")).toBeLessThan(args.indexOf("rtmps://x/app/s"));
+    expect(OBS_IDENTITY_ARGS).toContain("+bitexact");
   });
 });
 

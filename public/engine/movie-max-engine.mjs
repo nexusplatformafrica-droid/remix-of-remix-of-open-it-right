@@ -63,6 +63,9 @@ export function pickProgramme(schedule, now, skippedKey = null) {
   return { key: null, entry: null, media: null, offset: 0, title: null, nextTitle, endsAt: null };
 }
 
+/** Introduce the push like a standard encoder (OBS), not FFmpeg's default, so servers that screen senders accept it. */
+export const OBS_IDENTITY_ARGS = ["-fflags", "+bitexact", "-metadata", "encoder=obs-output module (libobs version 30.2.3)", "-rtmp_flashver", "FMLE/3.0 (compatible; FMSc/1.0)"];
+
 /** Builds the FFmpeg arguments for one programme (or the standby slate when `input` is null). */
 export function ffmpegArgs({ input, offset = 0, loop = false, out, hls = null, resolution = "1280x720", fps = 25, vKbps = 2500, aKbps = 128 }) {
   const [w, h] = String(resolution).split("x").map(Number);
@@ -78,7 +81,7 @@ export function ffmpegArgs({ input, offset = 0, loop = false, out, hls = null, r
     "-c:v", "libx264", "-preset", "veryfast", "-b:v", `${vKbps}k`, "-maxrate", `${vKbps}k`, "-bufsize", `${vKbps * 2}k`,
     "-g", String(F * 2), "-keyint_min", String(F * 2), "-sc_threshold", "0",
     "-c:a", "aac", "-b:a", `${aKbps}k`, "-ar", "44100", "-ac", "2",
-    ...(hls ? hlsOutputArgs(hls) : ["-f", "flv", out]),
+    ...(hls ? hlsOutputArgs(hls) : [...OBS_IDENTITY_ARGS, "-f", "flv", out]),
   ];
 }
 
