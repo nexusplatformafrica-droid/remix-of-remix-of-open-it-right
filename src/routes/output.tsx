@@ -20,11 +20,24 @@ export const Route = createFileRoute("/output")({
       { name: "robots", content: "noindex" },
     ],
   }),
+  validateSearch: (s: Record<string, unknown>): { key?: number } => (s["key"] ? { key: 1 } : {}),
   component: Output,
 });
 
 function Output() {
   const { web } = useWebPlayout(null);
+  const { key } = Route.useSearch();
+  // Camera mode: graphics only on pure green; the broadcaster keys the green out over the phone camera,
+  // so every control-room graphic (tickers, ads, logo, clock…) stays on air during a camera live.
+  if (key) {
+    return (
+      <div className="fixed inset-0 grid place-items-center overflow-hidden bg-chroma-key">
+        <div className="relative aspect-video w-[min(100vw,calc(100vh*16/9))]" style={{ containerType: "inline-size" }}>
+          <LiveGraphics bundle={web?.bundle} skewMs={web?.skewMs ?? 0} />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="fixed inset-0 grid place-items-center overflow-hidden bg-inset">
       <div className="relative aspect-video w-[min(100vw,calc(100vh*16/9))]">

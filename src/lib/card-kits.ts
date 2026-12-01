@@ -89,6 +89,10 @@ export const POPUP_TEMPLATES: KitTemplate[] = [
   { id: "win", name: "Competition", patch: { badge: "", kicker: "WIN BIG", icon: "trophy" } },
   { id: "reminder", name: "Reminder", patch: { badge: "", kicker: "DON'T FORGET", icon: "calendar" } },
   { id: "web", name: "Website", patch: { badge: "", kicker: "VISIT US ONLINE", icon: "globe" } },
+  { id: "ad-sponsor", name: "Ad: Sponsored by", patch: { badge: "AD", kicker: "SPONSORED BY", icon: "star" } },
+  { id: "ad-shop", name: "Ad: Shop now", patch: { badge: "AD", kicker: "SHOP NOW", icon: "cart" } },
+  { id: "ad-advertise", name: "Ad: Advertise with us", patch: { badge: "", kicker: "ADVERTISE ON MOVIE MAX", icon: "megaphone" } },
+  { id: "ad-brought", name: "Ad: Brought to you by", patch: { badge: "", kicker: "BROUGHT TO YOU BY", icon: "tv" } },
 ];
 
 export const POPUP_ICONS = ["users", "mail", "star", "phone", "message", "home", "rss", "cart", "globe", "heart", "info", "calendar", "trophy", "megaphone", "mic", "tv", "music", "gift", "none"] as const;

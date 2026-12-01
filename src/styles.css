@@ -62,6 +62,7 @@
   --color-panel: var(--panel);
   --color-panel-raised: var(--panel-raised);
   --color-inset: var(--inset);
+  --color-chroma-key: var(--chroma-key);
   --color-program: var(--tally-program);
   --color-program-foreground: var(--tally-program-foreground);
   --color-preview: var(--tally-preview);
@@ -103,6 +104,8 @@
   --panel: oklch(0.185 0.006 250);
   --panel-raised: oklch(0.215 0.007 250);
   --inset: oklch(0.125 0.005 250);
+  /* Pure #00ff00: /output?key=1 background that the broadcaster keys out over the phone camera. */
+  --chroma-key: oklch(0.866 0.295 142.5);
   --card: var(--panel);
   --card-foreground: var(--foreground);
   --popover: oklch(0.2 0.007 250);
