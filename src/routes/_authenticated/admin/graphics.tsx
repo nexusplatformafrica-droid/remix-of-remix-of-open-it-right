@@ -29,7 +29,17 @@ import { formatDate, formatTime, toZoned, zonedToUtc } from "@/lib/broadcast";
 import { cn } from "@/lib/utils";
 import slate from "@/assets/standby-slate.jpg";
 
-export const Route = createFileRoute("/_authenticated/admin/graphics")({ component: GraphicsPage });
+export const Route = createFileRoute("/_authenticated/admin/graphics")({
+  head: () => ({ meta: [
+    { title: "Graphics Studio — MOVIE MAX TV" },
+    { name: "description", content: "Prepare and publish MOVIE MAX TV broadcast graphics, tickers and advertising cards." },
+    { property: "og:title", content: "Graphics Studio — MOVIE MAX TV" },
+    { property: "og:description", content: "Prepare and publish MOVIE MAX TV broadcast graphics, tickers and advertising cards." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: GraphicsPage,
+});
 
 type Overlay = Tables<"graphics_overlays">;
 type OverlayUpdate = TablesUpdate<"graphics_overlays">;

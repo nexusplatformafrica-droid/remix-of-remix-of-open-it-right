@@ -18,7 +18,17 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { formatTime, isEngineOnline } from "@/lib/broadcast";
 import { copyText } from "@/lib/clipboard";
 
-export const Route = createFileRoute("/_authenticated/admin/live")({ component: LivePage });
+export const Route = createFileRoute("/_authenticated/admin/live")({
+  head: () => ({ meta: [
+    { title: "Live Inputs — MOVIE MAX TV" },
+    { name: "description", content: "Manage live camera and encoder inputs for MOVIE MAX TV." },
+    { property: "og:title", content: "Live Inputs — MOVIE MAX TV" },
+    { property: "og:description", content: "Manage live camera and encoder inputs for MOVIE MAX TV." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: LivePage,
+});
 
 type LiveInput = Tables<"live_inputs">;
 

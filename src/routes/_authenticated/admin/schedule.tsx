@@ -22,7 +22,17 @@ import { addDays, detectScheduleIssues, formatDate, formatDuration, formatTime, 
 import { CATEGORY_LABELS, CATEGORY_TONE } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/_authenticated/admin/schedule")({ component: SchedulePage });
+export const Route = createFileRoute("/_authenticated/admin/schedule")({
+  head: () => ({ meta: [
+    { title: "Programme Schedule — MOVIE MAX TV" },
+    { name: "description", content: "Plan and publish the MOVIE MAX TV broadcast schedule." },
+    { property: "og:title", content: "Programme Schedule — MOVIE MAX TV" },
+    { property: "og:description", content: "Plan and publish the MOVIE MAX TV broadcast schedule." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: SchedulePage,
+});
 
 type View = "day" | "week" | "month" | "list";
 const HOUR_PX = 44;

@@ -18,7 +18,17 @@ import { formatDate, formatTime, isEngineOnline, isOnAir } from "@/lib/broadcast
 import { copyText } from "@/lib/clipboard";
 import { playbackUrl } from "@/lib/stream-url";
 
-export const Route = createFileRoute("/_authenticated/admin/endpoints")({ component: EndpointsPage });
+export const Route = createFileRoute("/_authenticated/admin/endpoints")({
+  head: () => ({ meta: [
+    { title: "Streaming Endpoints — MOVIE MAX TV" },
+    { name: "description", content: "Monitor MOVIE MAX TV streaming connections and delivery health." },
+    { property: "og:title", content: "Streaming Endpoints — MOVIE MAX TV" },
+    { property: "og:description", content: "Monitor MOVIE MAX TV streaming connections and delivery health." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: EndpointsPage,
+});
 
 const STATUS_LABEL: Record<string, { label: string; tone: "program" | "preview" | "warn" | "off" }> = {
   on_air: { label: "On Air", tone: "program" },

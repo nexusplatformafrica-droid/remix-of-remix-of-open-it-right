@@ -10,6 +10,11 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  // Vercel needs server functions and SSR, not a static SPA rewrite.
+  // Keep the existing Worker target for Lovable and other deployments.
+  nitro: {
+    preset: process.env["VERCEL"] === "1" ? "vercel" : "cloudflare-module",
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

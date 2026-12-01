@@ -16,7 +16,17 @@ import { PLAYLIST_KINDS, PLAYLIST_KIND_LABELS, CATEGORY_LABELS, type PlaylistKin
 import { formatDuration, formatTime, playlistTotals, toZoned, zonedToUtc } from "@/lib/broadcast";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/_authenticated/admin/playlists")({ component: PlaylistsPage });
+export const Route = createFileRoute("/_authenticated/admin/playlists")({
+  head: () => ({ meta: [
+    { title: "Playlists — MOVIE MAX TV" },
+    { name: "description", content: "Arrange programme playlists for the MOVIE MAX TV schedule." },
+    { property: "og:title", content: "Playlists — MOVIE MAX TV" },
+    { property: "og:description", content: "Arrange programme playlists for the MOVIE MAX TV schedule." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: PlaylistsPage,
+});
 
 type Playlist = Tables<"playlists">;
 type Item = { id: string; position: number; media: Pick<Tables<"media_assets">, "id" | "title" | "category" | "duration_seconds" | "thumbnail_url" | "status" | "available"> | null };

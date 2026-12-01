@@ -24,3 +24,23 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploy the website to Vercel
+
+1. Import this GitHub repository into Vercel with the repository root as the Root Directory.
+2. Leave the build and install commands at their repository defaults. The included
+   `vercel.json` supplies them; leave the Output Directory override disabled.
+3. Deploy. The build selects Nitro's Vercel adapter automatically and generates
+   `.vercel/output`, including server functions, API routes, pages and static assets.
+
+Node.js 22 is selected in `package.json`. Existing station data, media storage and
+Firebase configuration remain unchanged; no new environment variables are needed.
+For Google or redirect-based Firebase sign-in, add your actual Vercel/custom domain
+to Firebase Console → Authentication → Settings → Authorized domains.
+
+Vercel hosts the website, `/output`, and the engine API, **not** the persistent
+camera/FFmpeg broadcaster. Keep that service on Railway. Its current broadcast
+page remains `https://moviemaxtv.luofilm.site/output`; if moving that page too, update
+the broadcaster's output address to your deployed Vercel/custom domain.
+
+Deployments in Lovable continue using the existing Worker adapter.

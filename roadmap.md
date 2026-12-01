@@ -1,5 +1,10 @@
 # MOVIE MAX roadmap
 
+## Vercel website deployment
+- [x] Add vercel.json and select the server-capable Vercel adapter on Vercel builds while preserving Lovable hosting.
+- [x] Document deployment, Firebase authorized domains and keeping the broadcaster on Railway.
+- [ ] Deploy on the user's Vercel account and verify the final domain (requires the user's deployment).
+
 ## Done (phase 1)
 - [x] Database, roles, staff sign-in, audit log
 - [x] Admin: Overview, Control Room, Live Inputs/OBS, Schedule (day/week/month/list), Playlists, Media Library, Graphics, Streaming Endpoints, Settings

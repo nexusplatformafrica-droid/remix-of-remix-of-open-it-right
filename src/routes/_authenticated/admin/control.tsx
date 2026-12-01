@@ -20,7 +20,17 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import slate from "@/assets/standby-slate.jpg";
 
-export const Route = createFileRoute("/_authenticated/admin/control")({ component: ControlRoom });
+export const Route = createFileRoute("/_authenticated/admin/control")({
+  head: () => ({ meta: [
+    { title: "Control Room — MOVIE MAX TV" },
+    { name: "description", content: "Manage programme playback and live broadcast controls for MOVIE MAX TV." },
+    { property: "og:title", content: "Control Room — MOVIE MAX TV" },
+    { property: "og:description", content: "Manage programme playback and live broadcast controls for MOVIE MAX TV." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: ControlRoom,
+});
 
 type PreviewSource = { kind: "schedule" } | { kind: "live"; id: string } | { kind: "standby" };
 

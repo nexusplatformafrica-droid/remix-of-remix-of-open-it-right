@@ -19,6 +19,14 @@ import { EmptyState } from "@/components/admin/PageHeader";
 import slate from "@/assets/standby-slate.jpg";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
+  head: () => ({ meta: [
+    { title: "Station Dashboard — MOVIE MAX TV" },
+    { name: "description", content: "MOVIE MAX TV station overview, live status, schedule and audience activity." },
+    { property: "og:title", content: "Station Dashboard — MOVIE MAX TV" },
+    { property: "og:description", content: "MOVIE MAX TV station overview, live status, schedule and audience activity." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: Overview,
 });
 

@@ -29,6 +29,14 @@ type Tab = (typeof TABS)[number];
 const TAB_LABELS: Record<Tab, string> = { channel: "Channel", broadcast: "Broadcast output", engine: "Playout engine", storage: "Storage", firebase: "Data & sign-in", users: "Users & roles", audit: "Audit log" };
 
 export const Route = createFileRoute("/_authenticated/admin/settings")({
+  head: () => ({ meta: [
+    { title: "Station Settings — MOVIE MAX TV" },
+    { name: "description", content: "Manage MOVIE MAX TV channel settings, staff access, storage and playout setup." },
+    { property: "og:title", content: "Station Settings — MOVIE MAX TV" },
+    { property: "og:description", content: "Manage MOVIE MAX TV channel settings, staff access, storage and playout setup." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   validateSearch: (s) => z.object({ tab: z.enum(TABS).optional() }).parse(s),
   component: SettingsPage,
 });

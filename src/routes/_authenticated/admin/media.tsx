@@ -23,6 +23,14 @@ import { fingerprintOf, getResumable, probeVideo, probeVideoUrl, setResumable, u
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/admin/media")({
+  head: () => ({ meta: [
+    { title: "Media Library — MOVIE MAX TV" },
+    { name: "description", content: "Manage MOVIE MAX TV programme videos, media links and uploads." },
+    { property: "og:title", content: "Media Library — MOVIE MAX TV" },
+    { property: "og:description", content: "Manage MOVIE MAX TV programme videos, media links and uploads." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   validateSearch: (s) => z.object({ q: z.string().optional() }).parse(s),
   component: MediaLibrary,
 });
