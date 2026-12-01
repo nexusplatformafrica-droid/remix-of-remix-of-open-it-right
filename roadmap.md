@@ -41,5 +41,5 @@
 - [x] Create all tables + access rules in Supabase matching firestore.rules
 - [x] Switch the app's data layer from Firestore to Supabase (Firebase login unchanged)
 - [x] Owner-run "Copy everything from Firebase" button in Settings → Data & sign-in
-- [ ] Owner presses the copy button after Firebase's daily limit resets (11:00 Kampala) and checks the counts (user action)
+- [x] Owner pressed the copy button — Supabase now holds 91 schedule entries, 1 channel, 26 media assets, 5 graphics
 - [ ] Delete leftover test login lovable-probe-5089@moviemax-tv.firebaseapp.com in Firebase → Authentication (user action, it has no access)
