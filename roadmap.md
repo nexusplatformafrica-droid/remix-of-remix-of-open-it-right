@@ -31,7 +31,8 @@
 - [ ] Start sending to HostHerb 24/7 from a server with enough memory (Oracle Always Free or Railway with 2 GB) — needs the user's account
 - [x] Website TV switches to the schedule within a few seconds when the HostHerb stream is empty (also on iPhone)
 - [x] Give the user the Railway broadcaster zip (v2.4, HostHerb RTMPS + new site)
-- [ ] HostHerb link is empty because nothing is sending to it — user restarts the Railway broadcaster (user action)
+- [x] Switch to HostHerb's new channel (watch link movie-max-d8cd, new key) on the website + broadcaster v2.8
+- [ ] Restart the Railway broadcaster with v2.8 so the new HostHerb channel gets video 24/7 (user action)
 - [ ] Phase 2: Advertisement campaigns & commercial breaks manager
 - [ ] Phase 2: Viewer management & analytics (reports, CSV/PDF export)
 

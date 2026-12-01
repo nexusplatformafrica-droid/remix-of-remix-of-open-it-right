@@ -11,7 +11,17 @@ describe("HostHerb broadcast server", () => {
   });
 
   it("viewers play the HostHerb https link directly (no relay)", () => {
-    expect(playbackUrl(STATION_PLAYBACK.hls_url, "movie-max", "https://moviemax.example")).toBe("https://watch.hostherb.com/tv-257/index.m3u8");
+    expect(playbackUrl(STATION_PLAYBACK.hls_url, "movie-max", "https://moviemax.example")).toBe("https://watch.hostherb.com/movie-max-d8cd/index.m3u8");
+  });
+
+  it("a saved link on the retired tv-257 channel plays the current channel instead", () => {
+    expect(playbackUrl("https://watch.hostherb.com/tv-257/index.m3u8", "movie-max")).toBe("https://watch.hostherb.com/movie-max-d8cd/index.m3u8");
+    expect(isLegacyPlaybackUrl("https://watch.hostherb.com/player/tv-257/")).toBe(true);
+    expect(playbackUrl("https://cdn.example.com/live/index.m3u8", "movie-max")).toBe("https://cdn.example.com/live/index.m3u8");
+  });
+
+  it("the previous key hhv_a9f5… is retired", () => {
+    expect(isLegacyDestination("rtmps://source.hostherb.com:1936", "hhv_a9f5607f850b3c199cf7c0a5a09bf8b54dde7c73168fd34a")).toBe(true);
   });
 
   it("replaces only the old Wowza setup, never a destination the station chose", () => {

@@ -32,8 +32,8 @@ export async function seedStation(db: Db) {
       slug: "movie-max",
       name: "MOVIE MAX",
       description: "MOVIE MAX — premium movies, series and entertainment, broadcasting 24 hours a day.",
-      hls_url: "https://watch.hostherb.com/tv-257/index.m3u8",
-      player_url: "https://watch.hostherb.com/player/tv-257/",
+      hls_url: "https://watch.hostherb.com/movie-max-d8cd/index.m3u8",
+      player_url: "https://watch.hostherb.com/player/movie-max-d8cd/",
       streaming_provider: "HostHerb",
     });
     if (error) throw new Error(error.message);

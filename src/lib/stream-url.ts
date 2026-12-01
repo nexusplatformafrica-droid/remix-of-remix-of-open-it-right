@@ -3,6 +3,8 @@
  * http origin (e.g. Wowza on :1935) is served through the same-site relay at /api/public/hls/{slug}/…
  */
 
+import { currentHlsUrl } from "@/lib/station-playback";
+
 export const RELAY_PREFIX = "/api/public/hls";
 
 /** Directory the relay may read from: the origin playlist's folder. */
@@ -11,7 +13,8 @@ export function relayBase(hlsUrl: string): URL {
 }
 
 /** URL a browser player should load. https origins are used directly; http origins go through the relay. */
-export function playbackUrl(hlsUrl: string | null | undefined, slug: string, origin = ""): string | null {
+export function playbackUrl(saved: string | null | undefined, slug: string, origin = ""): string | null {
+  const hlsUrl = currentHlsUrl(saved);
   if (!hlsUrl) return null;
   let u: URL;
   try {

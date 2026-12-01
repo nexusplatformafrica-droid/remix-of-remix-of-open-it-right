@@ -309,7 +309,7 @@ export const ensureStationDestination = createServerFn({ method: "POST" })
         .update({
           streaming_provider: STATION_DESTINATION.provider,
           ...(newLink ? { hls_url: STATION_PLAYBACK.hls_url } : {}),
-          ...(newLink && !ch.player_url ? { player_url: STATION_PLAYBACK.player_url } : {}),
+          ...(newLink && (!ch.player_url || isLegacyPlaybackUrl(ch.player_url)) ? { player_url: STATION_PLAYBACK.player_url } : {}),
         })
         .eq("id", data.channelId);
       if (e) throw new Error(e.message);
