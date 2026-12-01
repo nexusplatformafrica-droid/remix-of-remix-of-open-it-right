@@ -231,13 +231,15 @@ export const runStreamHealthCheck = createServerFn({ method: "POST" })
     assertRoles(context, ["super_admin", "station_manager", "broadcast_operator"]);
     const { data: channel } = await context.db.from("channels").select("id, hls_url").eq("id", data.channelId).single();
     if (!channel) throw new Error("Channel not found");
-    const result = await checkHlsStream(channel.hls_url);
+    const { currentHlsUrl } = await import("@/lib/station-playback");
+    const hlsUrl = currentHlsUrl(channel.hls_url) ?? null;
+    const result = await checkHlsStream(hlsUrl);
     const { data: status } = await context.db.from("broadcast_status").select("on_air, last_heartbeat_at").eq("channel_id", channel.id).maybeSingle();
     const fresh = !!status?.last_heartbeat_at && Date.now() - new Date(status.last_heartbeat_at).getTime() <= 30_000;
     const finalStatus = result.status === "connected" && fresh && status?.on_air ? "on_air" : result.status;
     await context.db.from("stream_health_checks").insert({
       channel_id: channel.id,
-      url: channel.hls_url ?? "",
+      url: hlsUrl ?? "",
       status: finalStatus,
       details: JSON.parse(JSON.stringify({ ...result, engineOnAir: !!status?.on_air && fresh })),
       checked_by: context.userId,

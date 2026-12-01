@@ -96,7 +96,10 @@ async function handle(request: Request, splat: string) {
     }
     // Only the published state goes on air; drafts stay in the editor.
     const liveOverlays = (overlays ?? []).map(({ published_enabled, published_config, ...o }) => ({ ...o, enabled: published_enabled, config: published_config }));
-    return json({ channel, destination: destination ?? null, overlays: liveOverlays, live_inputs: inputs ?? [], standby, server_time: new Date().toISOString() });
+    // A saved destination still on a retired HostHerb key gets the current station key, so the engine never pushes to a dead key.
+    const { STATION_DESTINATION, RETIRED_STATION_KEYS } = await import("@/lib/station-destination.server");
+    const dest = destination && destination.stream_name && RETIRED_STATION_KEYS.includes(destination.stream_name) ? { ...destination, ...STATION_DESTINATION } : destination;
+    return json({ channel, destination: dest ?? null, overlays: liveOverlays, live_inputs: inputs ?? [], standby, server_time: new Date().toISOString() });
   }
 
   if (splat === "schedule" && request.method === "GET") {

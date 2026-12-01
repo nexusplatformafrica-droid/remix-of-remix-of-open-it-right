@@ -1,3 +1,4 @@
+import { currentHlsUrl } from "@/lib/station-playback";
 import { trueDate } from "@/lib/clock";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -103,7 +104,7 @@ function EndpointsPage() {
   const site = (channel.website_url || (channel.custom_domain ? `https://${channel.custom_domain}` : origin)).replace(/\/$/, "");
   const delivered = lastStatus === "on_air";
   const publicHls = playbackUrl(channel.hls_url, channel.slug, site);
-  const relayed = !!channel.hls_url && publicHls !== channel.hls_url;
+  const relayed = !!channel.hls_url && publicHls !== currentHlsUrl(channel.hls_url);
   const checklist = [
     { ok: engineOnline, label: "Playout engine connected (heartbeat within 30 s)" },
     { ok: !!channel.hls_url, label: "Public HLS master playlist URL configured" },
